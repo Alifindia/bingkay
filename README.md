@@ -1,4 +1,8 @@
-# KartaAR — Prototype 3 halaman HTML + 8th Wall WebAR
+# bingkay
+
+Kartu ucapan AR
+
+## KartaAR — Prototype 3 halaman HTML + 8th Wall WebAR
 
 Prototype terdiri dari:
 - `index.html` — landing page, katalog, editor ucapan, dan demo World Tracking (SLAM).
