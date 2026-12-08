@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Admin Toko — KartaAR</title>
+    <meta
+      name="description"
+      content="Panel admin statis KartaAR untuk mengelola pesanan masuk, status pembayaran Mayar, katalog kartu ucapan AR, serta pengaturan toko."
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/admin-panel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar d-none d-lg-flex p-3">
+        <div class="px-2 py-2 mb-3 border-bottom">
+          <a href="/index.html" class="font-display fw-bold fs-4 text-decoration-none text-dark">
+            KartaAR
+          </a>
+          <div class="meta-line mt-1">Panel Admin Toko (Statis)</div>
+        </div>
+
+        <nav class="d-flex flex-column gap-1 flex-grow-1" aria-label="Menu admin">
+          <button type="button" class="sidebar-link active js-admin-tab" data-tab="overview">
+            <span>Ringkasan &amp; Pesanan</span>
+            <span class="font-mono-num small">4</span>
+          </button>
+          <button type="button" class="sidebar-link js-admin-tab" data-tab="catalog">
+            <span>Katalog Kartu &amp; Link Mayar</span>
+            <span class="font-mono-num small">8</span>
+          </button>
+          <button type="button" class="sidebar-link js-admin-tab" data-tab="mayar-settings">
+            <span>Pengaturan Mayar &amp; Toko</span>
+          </button>
+        </nav>
+
+        <div class="pt-3 border-top d-flex flex-column gap-2">
+          <a href="/index.html" class="sidebar-link">Lihat Landing Page</a>
+          <a href="/customer-panel.html" class="sidebar-link">Lihat Panel Pelanggan</a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="flex-grow-1 d-flex flex-column min-w-0">
+        <!-- Top Bar -->
+        <header class="topbar px-3 px-md-4 py-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+            <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
+              <button
+                class="btn btn-outline-clean d-lg-none px-3"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#mobileAdminSidebar"
+                aria-label="Menu admin"
+              >
+                Menu
+              </button>
+              <div class="text-truncate">
+                <span class="meta-line d-none d-sm-inline">KartaAR Admin</span>
+                <span class="meta-line mx-1 d-none d-sm-inline">/</span>
+                <span class="fw-semibold" id="adminBreadcrumb">Ringkasan &amp; Pesanan</span>
+              </div>
+            </div>
+
+            <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-accent"
+                data-bs-toggle="modal"
+                data-bs-target="#addCatalogModal"
+              >
+                + Desain
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="p-3 p-md-4 flex-grow-1">
+          <!-- KPI Row -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+              <div class="panel-surface p-3">
+                <div class="meta-line">Omzet Masuk via Mayar</div>
+                <div class="font-mono-num fs-4 fw-bold mt-1">Rp 3.190.000</div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="panel-surface p-3">
+                <div class="meta-line">Total Kartu Ucapan Terjual</div>
+                <div class="font-mono-num fs-4 fw-bold mt-1">86 Kartu</div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="panel-surface p-3">
+                <div class="meta-line">Menunggu Pembayaran</div>
+                <div class="font-mono-num fs-4 fw-bold mt-1">1 Pesanan</div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="panel-surface p-3">
+                <div class="meta-line">Desain Terlaris</div>
+                <div class="fw-bold fs-6 mt-2 text-truncate">Interactive Gift &amp; Songs For You</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 1: Orders & Mayar Transactions -->
+          <section id="admin-tab-overview" class="admin-tab-section">
+            <div class="panel-surface overflow-hidden">
+              <div class="p-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                  <h1 class="h6 fw-bold mb-0">Pesanan Masuk &amp; Status Invoice Mayar</h1>
+                  <div class="meta-line">Data statis contoh alur pengelolaan pesanan kartu ucapan mandiri</div>
+                </div>
+                <div class="d-flex gap-2">
+                  <input
+                    type="search"
+                    id="adminOrderSearch"
+                    class="form-control form-control-sm"
+                    placeholder="Cari nama atau kode Mayar..."
+                  />
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Invoice Mayar</th>
+                      <th>Pembeli</th>
+                      <th>Desain Kartu Ucapan</th>
+                      <th>Metode Mayar</th>
+                      <th class="text-end">Nominal</th>
+                      <th>Status</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminOrdersTableBody">
+                    <tr>
+                      <td class="font-mono-num">MYR-KRT-840192</td>
+                      <td>
+                        <div class="fw-semibold">Rania Putri</div>
+                        <div class="meta-line">0812-3456-7890</div>
+                      </td>
+                      <td>Songs For You AR</td>
+                      <td>QRIS Mayar</td>
+                      <td class="text-end font-mono-num">Rp 38.000</td>
+                      <td><span class="status-text-paid">Lunas · Kartu Aktif</span></td>
+                      <td class="text-end">
+                        <button type="button" class="btn btn-outline-clean btn-sm js-copy-ar-link" data-link="kartaar.id/lagu-kita-dinda">
+                          Salin Link AR
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-mono-num">MYR-KRT-840215</td>
+                      <td>
+                        <div class="fw-semibold">Nadia Kusuma</div>
+                        <div class="meta-line">0813-9988-1122</div>
+                      </td>
+                      <td>Interactive Gift AR</td>
+                      <td>E-Wallet OVO</td>
+                      <td class="text-end font-mono-num">Rp 38.000</td>
+                      <td><span class="status-text-paid">Lunas · Kartu Aktif</span></td>
+                      <td class="text-end">
+                        <button type="button" class="btn btn-outline-clean btn-sm js-copy-ar-link" data-link="kartaar.id/ultah-ibu">
+                          Salin Link AR
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-mono-num">MYR-KRT-840288</td>
+                      <td>
+                        <div class="fw-semibold">Hendra Wijaya</div>
+                        <div class="meta-line">0856-7711-2233</div>
+                      </td>
+                      <td>Paket Bisnis &amp; Hampers (10x)</td>
+                      <td>Virtual Account BCA</td>
+                      <td class="text-end font-mono-num">Rp 199.000</td>
+                      <td><span class="status-text-paid">Lunas · Siap Cetak QR</span></td>
+                      <td class="text-end">
+                        <button type="button" class="btn btn-outline-clean btn-sm js-copy-ar-link" data-link="kartaar.id/dapur-kue">
+                          Salin Link AR
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-mono-num">MYR-KRT-840310</td>
+                      <td>
+                        <div class="fw-semibold">Budi Santoso</div>
+                        <div class="meta-line">0819-3344-5566</div>
+                      </td>
+                      <td>Narra — Graduation AR</td>
+                      <td>Menunggu Bayar</td>
+                      <td class="text-end font-mono-num">Rp 35.000</td>
+                      <td><span class="status-text-pending js-order-status-cell">Menunggu Bayar</span></td>
+                      <td class="text-end">
+                        <button type="button" class="btn btn-accent btn-sm js-activate-manual">
+                          Aktifkan Manual
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: Catalog & Mayar Links Management -->
+          <section id="admin-tab-catalog" class="admin-tab-section d-none">
+            <div class="panel-surface overflow-hidden">
+              <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <h2 class="h6 fw-bold mb-0">Katalog Kartu Ucapan &amp; Payment Link Mayar</h2>
+                  <div class="meta-line">Kelola harga dan tautan pembayaran Mayar per produk secara mandiri</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-clean btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#addCatalogModal"
+                >
+                  + Produk Baru
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Nama Desain Kartu</th>
+                      <th>Kategori Momen</th>
+                      <th>Tautan Checkout Mayar</th>
+                      <th class="text-end">Harga</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCatalogBody">
+                    <tr>
+                      <td class="fw-semibold">Interactive Gift AR</td>
+                      <td class="meta-line">Interactive Gift</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/interactive-gift</td>
+                      <td class="text-end font-mono-num">Rp 38.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Songs For You AR</td>
+                      <td class="meta-line">Musik &amp; Cerita</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/songs-for-you</td>
+                      <td class="text-end font-mono-num">Rp 38.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Couple Receipt AR</td>
+                      <td class="meta-line">Musik &amp; Cerita</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/couple-receipt</td>
+                      <td class="text-end font-mono-num">Rp 29.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Memory Map AR</td>
+                      <td class="meta-line">Musik &amp; Cerita</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/memory-map</td>
+                      <td class="text-end font-mono-num">Rp 45.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Sorry Note AR</td>
+                      <td class="meta-line">Interactive Gift</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/sorry-note</td>
+                      <td class="text-end font-mono-num">Rp 29.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Narra — Birthday Gift AR</td>
+                      <td class="meta-line">Narra Series</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/narra-birthday</td>
+                      <td class="text-end font-mono-num">Rp 35.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Narra — Graduation AR</td>
+                      <td class="meta-line">Narra Series</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/narra-graduation</td>
+                      <td class="text-end font-mono-num">Rp 35.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Narra — Klasik &amp; Festive AR</td>
+                      <td class="meta-line">Hampers &amp; Apresiasi</td>
+                      <td class="font-mono-num small">mayar.id/kartaar/narra-festive</td>
+                      <td class="text-end font-mono-num">Rp 38.000</td>
+                      <td><span class="status-text-paid">Aktif</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: Mayar Gateway & Store Settings -->
+          <section id="admin-tab-mayar-settings" class="admin-tab-section d-none">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="panel-surface p-4">
+                  <h2 class="h6 fw-bold mb-1">Konfigurasi Payment Gateway Mayar</h2>
+                  <div class="meta-line mb-4">
+                    Pengaturan statis untuk persiapan integrasi API / Payment Link Mayar.id ke depan.
+                  </div>
+
+                  <form id="mayarSettingsForm" class="d-flex flex-column gap-3">
+                    <div>
+                      <label for="mayarMerchantName" class="form-label fw-semibold small">Nama Toko di Checkout Mayar</label>
+                      <input type="text" id="mayarMerchantName" class="form-control" value="KartaAR Studio" />
+                    </div>
+                    <div>
+                      <label for="mayarBaseLink" class="form-label fw-semibold small">URL Profil / Payment Link Mayar</label>
+                      <input
+                        type="url"
+                        id="mayarBaseLink"
+                        class="form-control font-mono-num"
+                        value="https://mayar.id/kartaar"
+                      />
+                    </div>
+                    <div>
+                      <label for="mayarWebhookInfo" class="form-label fw-semibold small">Endpoint Webhook Otomatis (Tahap Lanjutan)</label>
+                      <input
+                        type="text"
+                        id="mayarWebhookInfo"
+                        class="form-control font-mono-num"
+                        value="https://kartaar.id/api/webhooks/mayar"
+                        readonly
+                      />
+                    </div>
+                    <div>
+                      <label for="adminWhatsapp" class="form-label fw-semibold small">Nomor WhatsApp Bantuan Pembeli</label>
+                      <input type="tel" id="adminWhatsapp" class="form-control font-mono-num" value="6281234567890" />
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center pt-2">
+                      <span class="meta-line" id="settingsFeedback">Mode tampilan statis</span>
+                      <button type="submit" class="btn btn-accent">Simpan Pengaturan</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="panel-surface p-4">
+                  <h3 class="h6 fw-bold mb-2">Catatan Integrasi Mayar</h3>
+                  <ul class="small text-secondary d-flex flex-column gap-2 ps-3 mb-0">
+                    <li>Pastikan setiap desain kartu ucapan memiliki tautan Mayar atau terhubung lewat API Invoice Mayar.</li>
+                    <li>Saat tahap backend aktif, Webhook Mayar akan memvalidasi status pembayaran QRIS/VA secara otomatis dan langsung mengaktifkan link kartu ucapan pelanggan.</li>
+                    <li>Gunakan Panel Pelanggan sebagai bukti alur mandiri agar pembeli tidak perlu terus-terusan chat admin untuk revisi ucapan.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileAdminSidebar" aria-label="Navigasi Admin">
+      <div class="offcanvas-header border-bottom">
+        <span class="font-display fw-bold fs-5">KartaAR · Admin</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column gap-1">
+        <button type="button" class="sidebar-link active js-admin-tab" data-tab="overview" data-bs-dismiss="offcanvas">
+          Ringkasan &amp; Pesanan
+        </button>
+        <button type="button" class="sidebar-link js-admin-tab" data-tab="catalog" data-bs-dismiss="offcanvas">
+          Katalog Kartu &amp; Link Mayar
+        </button>
+        <button type="button" class="sidebar-link js-admin-tab" data-tab="mayar-settings" data-bs-dismiss="offcanvas">
+          Pengaturan Mayar &amp; Toko
+        </button>
+        <hr />
+        <a href="/index.html" class="sidebar-link">Lihat Landing Page</a>
+        <a href="/customer-panel.html" class="sidebar-link">Lihat Panel Pelanggan</a>
+      </div>
+    </div>
+
+    <!-- Add Catalog Item Modal (Static Preview) -->
+    <div class="modal fade" id="addCatalogModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header border-bottom">
+            <h3 class="h6 fw-bold mb-0">Tambah Desain Kartu Ucapan Baru</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <form id="addCatalogForm">
+            <div class="modal-body p-4 d-flex flex-column gap-3">
+              <div>
+                <label for="newCardTitle" class="form-label fw-semibold small">Nama Desain</label>
+                <input type="text" id="newCardTitle" class="form-control" placeholder="Contoh: Kartu Ucapan Hari Ibu Floral" required />
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="newCardCategory" class="form-label fw-semibold small">Kategori</label>
+                  <select id="newCardCategory" class="form-select">
+                    <option value="Ulang Tahun">Ulang Tahun</option>
+                    <option value="Terima Kasih & Kado">Terima Kasih &amp; Kado</option>
+                    <option value="Wisuda">Wisuda</option>
+                    <option value="Hari Raya & Hampers">Hari Raya &amp; Hampers</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="newCardPrice" class="form-label fw-semibold small">Harga (Rp)</label>
+                  <input type="number" id="newCardPrice" class="form-control font-mono-num" value="32000" min="10000" required />
+                </div>
+              </div>
+              <div>
+                <label for="newCardMayarLink" class="form-label fw-semibold small">Slug Link Mayar</label>
+                <input type="text" id="newCardMayarLink" class="form-control font-mono-num" placeholder="mayar.id/kartaar/hari-ibu" required />
+              </div>
+            </div>
+            <div class="modal-footer border-top">
+              <button type="button" class="btn btn-outline-clean" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-accent">Tambahkan ke Katalog</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/assets/js/admin-panel.js"></script>
+  </body>
+</html>

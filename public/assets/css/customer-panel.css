@@ -1,0 +1,155 @@
+:root {
+        --bg-canvas: #ffffff;
+        --bg-subtle: #f8fafc;
+        --ink-primary: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --border-hairline: #e2e8f0;
+        --accent: #0f766e;
+        --accent-hover: #115e59;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--bg-subtle);
+        color: var(--ink-primary);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .font-display {
+        font-family: "Fraunces", Georgia, serif;
+      }
+
+      .font-mono-num {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      .sidebar {
+        width: 256px;
+        background-color: #ffffff;
+        border-right: 1px solid var(--border-hairline);
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.6rem 0.9rem;
+        border-radius: 0.5rem;
+        color: var(--ink-secondary);
+        font-weight: 500;
+        text-decoration: none;
+        border: none;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .sidebar-link:hover {
+        background-color: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .sidebar-link.active {
+        background-color: #f0fdfa;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .topbar {
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .panel-surface {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: 0.625rem;
+      }
+
+      .btn-accent {
+        background-color: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--accent);
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.45rem;
+        white-space: nowrap;
+      }
+
+      .btn-accent:hover {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: #ffffff;
+      }
+
+      .btn-outline-clean {
+        background-color: #ffffff;
+        color: var(--ink-primary);
+        border: 1px solid var(--border-hairline);
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.45rem 0.9rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.45rem;
+        white-space: nowrap;
+      }
+
+      .btn-sm.btn-accent,
+      .btn-sm.btn-outline-clean {
+        min-height: 38px;
+      }
+
+      .btn-outline-clean:hover {
+        background-color: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .table th {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 0.75rem 1rem;
+        white-space: nowrap;
+      }
+
+      .table td {
+        padding: 0.85rem 1rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .status-text-paid {
+        color: #16a34a;
+        font-weight: 600;
+      }
+
+      .status-text-pending {
+        color: #d97706;
+        font-weight: 600;
+      }
+
+      .meta-line {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }

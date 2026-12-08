@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!--
+This product includes the XR Engine software developed by Niantic Spatial, Inc.
+Copyright © 2026 Niantic Spatial, Inc. All rights reserved.
+License: https://github.com/8thwall/engine/blob/main/LICENSE
+-->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KartaAR — Katalog Kartu Ucapan &amp; Kado Digital AR</title>
+    <meta
+      name="description"
+      content="Platform kartu ucapan Augmented Reality & kado digital interaktif untuk umum dengan pembayaran Mayar serta panel pelanggan dan admin mandiri."
+    />
+    <meta property="og:title" content="KartaAR — Kartu Ucapan AR & Digital Gift Interaktif" />
+    <meta
+      property="og:description"
+      content="Platform kartu ucapan Augmented Reality & kado digital interaktif untuk umum dengan pembayaran Mayar serta panel pelanggan dan admin mandiri."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Google Fonts: Fraunces (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular Numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/landing.css" />
+  </head>
+  <body>
+    <!-- TOP BAR: 3-Zone Contract -->
+    <header class="site-header sticky-top">
+      <div class="container py-3">
+        <div class="d-flex align-items-center justify-content-between gap-4">
+          <!-- Zone 1: Single-line Brand Wordmark -->
+          <a href="#" class="brand-wordmark">KartaAR</a>
+
+          <!-- Zone 2: Concise Navigation Links (Desktop) -->
+          <nav class="d-none d-lg-flex align-items-center gap-4" aria-label="Navigasi utama">
+            <a href="#katalog" class="nav-link-clean">Katalog</a>
+            <a href="#simulasi-ar" class="nav-link-clean">Coba Demo</a>
+            <a href="#cara-kerja" class="nav-link-clean">Cara Kerja</a>
+            <a href="#harga" class="nav-link-clean">Harga</a>
+            <a href="/customer-panel.html" class="nav-link-clean">Panel Pelanggan</a>
+            <a href="/admin-panel.html" class="nav-link-clean">Panel Admin</a>
+          </nav>
+
+          <!-- Zone 3: Single Primary Action + Mobile Toggle -->
+          <div class="d-flex align-items-center gap-2">
+            <a href="#katalog" class="btn btn-accent d-none d-sm-inline-block">Pilih Kartu Kado</a>
+            <button
+              class="btn btn-outline-clean d-lg-none px-3 py-2"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mobileNavMenu"
+              aria-controls="mobileNavMenu"
+              aria-expanded="false"
+              aria-label="Buka menu navigasi"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Collapsible Nav -->
+        <div class="collapse d-lg-none mt-3 pt-3 border-top" id="mobileNavMenu">
+          <div class="d-flex flex-column gap-2">
+            <a href="#katalog" class="nav-link-clean">Katalog</a>
+            <a href="#simulasi-ar" class="nav-link-clean">Coba Demo</a>
+            <a href="#cara-kerja" class="nav-link-clean">Cara Kerja</a>
+            <a href="#harga" class="nav-link-clean">Harga</a>
+            <a href="/customer-panel.html" class="nav-link-clean">Panel Pelanggan</a>
+            <a href="/admin-panel.html" class="nav-link-clean">Panel Admin</a>
+            <a href="#katalog" class="btn btn-accent mt-2">Pilih Kartu Kado</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="section-spaced pt-5">
+        <div class="container">
+          <div class="row align-items-stretch g-5">
+            <div class="col-lg-6 d-flex flex-column justify-content-center">
+              <p class="meta-line mb-3">
+                Kartu Ucapan AR &amp; Digital Gift Interaktif · Buat Draf Gratis · Bayar via Mayar
+              </p>
+              <h1 class="font-display hero-title mb-4">
+                Jangan kaget kalau kartunya tiba-tiba gerak! 👀
+              </h1>
+              <p class="text-secondary fs-5 mb-4" style="max-width: 54ch">
+                Arahkan kamera HP, lalu lihat kejutannya muncul. Foto jadi video, ucapan jadi
+                pengalaman. Dijamin penerimanya bakal bilang, &ldquo;Eh, kok bisa?!&rdquo;
+              </p>
+
+              <div class="d-grid d-sm-flex flex-wrap align-items-center gap-3 mb-4">
+                <a href="#katalog" class="btn btn-accent btn-lg px-4">
+                  Pesan sekarang, siapkan kejutanmu!
+                </a>
+                <a href="#simulasi-ar" class="btn btn-outline-clean btn-lg px-4">Coba Live Demo</a>
+              </div>
+
+              <div class="pt-3 border-top d-flex flex-wrap gap-3 gap-md-4 meta-line">
+                <span>Buat &amp; preview gratis</span>
+                <span aria-hidden="true">·</span>
+                <span>Bayar sekali saat siap kirim</span>
+                <span aria-hidden="true">·</span>
+                <span>Checkout instan via Mayar</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6 d-flex">
+              <div class="media-frame w-100 h-100 hero-media-box">
+                <img
+                  src="/assets/images/hero_greeting_card_ar_1796746780630.jpg"
+                  alt="Tangan memegang ponsel di atas kartu ucapan Warm Wishes di sebelah kotak kado dengan bunga 3D Augmented Reality yang muncul di layar"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback">
+                  <strong class="d-block mb-1">Preview Kartu Ucapan AR</strong>
+                  <span class="small">Animasi 3D muncul langsung dari browser smartphone.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KATALOG SECTION (100% Serupa Pola Katalog Digital Gifts Abadikan.id) -->
+      <section id="katalog" class="section-spaced section-subtle">
+        <div class="container">
+          <!-- Header Katalog ala Dashboard Digital Gifts -->
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-7">
+              <p class="meta-line mb-2">Katalog Digital Gifts &amp; Kartu Ucapan AR</p>
+              <h2 class="font-display section-title mb-2">
+                Pilih Tema Kado &amp; Kartu Ucapan Interaktif
+              </h2>
+              <p class="text-secondary mb-0">
+                Susun ucapan, foto kenangan, musik latar, dan lihat preview gratis. Bayar sekali
+                lewat Mayar hanya saat kartu siap Anda bagikan.
+              </p>
+            </div>
+            <div class="col-lg-4">
+              <label for="catalogSearchInput" class="visually-hidden">Cari tema katalog</label>
+              <input
+                type="search"
+                id="catalogSearchInput"
+                class="form-control"
+                placeholder="Cari tema (misal: Songs For You, Receipt, Wisuda)..."
+              />
+            </div>
+          </div>
+
+          <!-- Filter Bar Kategori Produk -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="filter-bar" role="tablist" aria-label="Filter kategori katalog">
+              <button type="button" class="filter-btn active" data-filter="all">Semua (8)</button>
+              <button type="button" class="filter-btn" data-filter="interactive">Interactive Gift</button>
+              <button type="button" class="filter-btn" data-filter="music-story">Musik &amp; Cerita</button>
+              <button type="button" class="filter-btn" data-filter="narra">Narra Series</button>
+              <button type="button" class="filter-btn" data-filter="festive">Hampers &amp; Apresiasi</button>
+            </div>
+            <div class="meta-line" id="catalogResultCount">Menampilkan 8 desain siap pakai</div>
+          </div>
+
+          <!-- Grid 8 Produk Katalog (Pola Serupa Abadikan Digital Gifts + AR) -->
+          <div class="row g-4" id="catalogGrid">
+            <!-- 1. Interactive Gift (PIN Rahasia, Galeri, Musik, Surat, Konfeti AR) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="interactive"
+              data-keywords="interactive gift pin rahasia kejutan ulang tahun konfeti ar"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="gift-art-stage">
+                  <div class="mini-pin-card">
+                    <div class="meta-line" style="font-size: 11px">Masukkan PIN Rahasia</div>
+                    <div class="mini-pin-dots" aria-hidden="true">
+                      <span class="filled"></span>
+                      <span class="filled"></span>
+                      <span class="filled"></span>
+                      <span></span>
+                    </div>
+                    <div class="font-mono-num small text-muted" style="font-size: 10px">
+                      Sambutan · Galeri · Konfeti AR
+                    </div>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Interactive Gift · Multi-Layar AR</div>
+                  <h3 class="h5 fw-bold mb-2">Interactive Gift</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Kado kejutan berlapis: kunci PIN rahasia, galeri foto, pemutar musik, surat
+                    digital, dan efek konfeti 3D AR di akhir.
+                  </p>
+                  <div class="meta-line mb-3">PIN Rahasia · Musik · Galeri Foto</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 38.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="interactive"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Interactive Gift AR"
+                        data-price="38000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 2. Songs For You (Vinyl Player, Polaroid, Words From My Heart) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="music-story"
+              data-keywords="songs for you vinyl musik polaroid lagu kita anniversary pasangan"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="gift-art-stage">
+                  <div class="mini-vinyl-wrap">
+                    <div class="mini-vinyl-disc" aria-hidden="true"></div>
+                    <div class="text-start overflow-hidden">
+                      <div class="fw-bold small text-truncate">Songs For You</div>
+                      <div class="meta-line text-truncate" style="font-size: 11px">Vinyl Player &amp; Polaroid</div>
+                      <div class="font-mono-num text-muted mt-1" style="font-size: 10px">02:14 / 03:45</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Musik &amp; Cerita · Vinyl AR</div>
+                  <h3 class="h5 fw-bold mb-2">Songs For You</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Format album kenangan dengan piringan hitam (vinyl) berputar 3D, pesan tulus
+                    personal, dan kumpulan foto polaroid.
+                  </p>
+                  <div class="meta-line mb-3">Vinyl Player · Polaroid · Pesan Hati</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 38.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="songs"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Songs For You AR"
+                        data-price="38000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 3. Couple Receipt (Struk Cinta Unik + QR AR) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="music-story"
+              data-keywords="couple receipt struk belanja pasangan lucu kasual anniversary"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="gift-art-stage">
+                  <div class="mini-receipt">
+                    <div class="text-center fw-bold border-bottom pb-1 mb-1">COUPLE RECEIPT</div>
+                    <div class="d-flex justify-content-between"><span>Kopi Pertama</span><span>14/02</span></div>
+                    <div class="d-flex justify-content-between"><span>Sabar Hadapi Aku</span><span>100%</span></div>
+                    <div class="d-flex justify-content-between"><span>Rindu Jarak Jauh</span><span>∞</span></div>
+                    <div class="border-top mt-1 pt-1 text-center fw-bold">TERIMA KASIH</div>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Musik &amp; Cerita · Struk AR</div>
+                  <h3 class="h5 fw-bold mb-2">Couple Receipt</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Pesan kasih sayang yang dikemas unik seperti struk belanja kasir berisi daftar
+                    momen lucu dan tanggal penting kalian.
+                  </p>
+                  <div class="meta-line mb-3">Format Struk · Tanggal Spesial · QR</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 29.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="receipt"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Couple Receipt AR"
+                        data-price="29000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 4. Memory Map (Timeline Kenangan Geser) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="music-story"
+              data-keywords="memory map timeline perjalanan ldr kenangan suara"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="gift-art-stage">
+                  <div class="mini-timeline-card">
+                    <div class="font-mono-num small fw-bold mb-2" style="color: var(--accent); font-size: 11px">
+                      MEMORY MAP · 01 → 03
+                    </div>
+                    <div class="d-flex flex-column gap-1 small" style="font-size: 11px">
+                      <div class="border-bottom pb-1">01. Pertemuan Pertama</div>
+                      <div class="border-bottom pb-1">02. Pesan Suara Favorit</div>
+                      <div>03. Momen Paling Berkesan</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Musik &amp; Cerita · Timeline AR</div>
+                  <h3 class="h5 fw-bold mb-2">Memory Map</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Peta perjalanan kenangan bernomor dari momen pertama hingga hari ini yang bisa
+                    digeser disertai catatan suara.
+                  </p>
+                  <div class="meta-line mb-3">Timeline · Pesan Suara · Cocok LDR</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 45.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="memory"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Memory Map AR"
+                        data-price="45000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 5. Sorry Note (Permintaan Maaf + Kelopak Bunga AR) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="interactive"
+              data-keywords="sorry note permintaan maaf bunga baikan tulus"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="gift-art-stage">
+                  <div class="mini-pin-card">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.6" class="mb-1" aria-hidden="true">
+                      <path d="M12 21c4-3 7-6.5 7-10a5 5 0 0 0-7-4.5A5 5 0 0 0 5 11c0 3.5 3 7 7 10z" />
+                    </svg>
+                    <div class="fw-bold small">Sorry Note</div>
+                    <div class="meta-line" style="font-size: 11px">Surat Maaf &amp; Kelopak Bunga 3D</div>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Interactive Gift · Surat AR</div>
+                  <h3 class="h5 fw-bold mb-2">Sorry Note</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Kartu permintaan maaf tulus dengan alur cerita tenang dan animasi taburan kelopak
+                    bunga 3D saat kata maaf diterima.
+                  </p>
+                  <div class="meta-line mb-3">Story Tenang · Efek Kelopak Bunga</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 29.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="sorry"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Sorry Note AR"
+                        data-price="29000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 6. Narra Series — Birthday Gift AR -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="narra"
+              data-keywords="narra birthday gift ulang tahun kue lilin konfeti"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="media-frame rounded-0" style="aspect-ratio: 4/3">
+                  <img
+                    src="/assets/images/catalog_birthday_ar_1796746422779.jpg"
+                    alt="Narra Birthday Gift Kartu Ucapan Ulang Tahun AR"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback">
+                    <strong>Narra - Birthday Gift</strong>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Narra Series · Ulang Tahun AR</div>
+                  <h3 class="h5 fw-bold mb-2">Narra — Birthday Gift</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Kartu ucapan ulang tahun bergaya editorial modern dengan kue 3D menyala, musik
+                    ceria, dan stiker QR kado.
+                  </p>
+                  <div class="meta-line mb-3">Kue 3D · Musik Ceria · QR Cetak</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 35.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="birthday"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Narra — Birthday Gift AR"
+                        data-price="35000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 7. Narra Series — Graduation AR -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="narra"
+              data-keywords="narra graduation wisuda kelulusan toga buket"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="media-frame rounded-0" style="aspect-ratio: 4/3">
+                  <img
+                    src="/assets/images/catalog_graduation_ar_1796746421208.jpg"
+                    alt="Narra Graduation Kartu Ucapan Wisuda AR"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback">
+                    <strong>Narra - Graduation</strong>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Narra Series · Wisuda AR</div>
+                  <h3 class="h5 fw-bold mb-2">Narra — Graduation</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Ucapan kelulusan dengan animasi topi toga 3D berputar dan bingkai foto wisudawan
+                    untuk ditempel di buket.
+                  </p>
+                  <div class="meta-line mb-3">Topi Toga 3D · Foto Wisudawan</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 35.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="graduation"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Narra — Graduation AR"
+                        data-price="35000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 8. Narra Series — Festive & Thank You AR (Hampers / Hari Raya / Klasik) -->
+            <div
+              class="col-md-6 col-xl-3 catalog-item"
+              data-category="festive narra"
+              data-keywords="narra klasik festive christmas lebaran hari raya terima kasih hampers kado"
+            >
+              <article class="hairline-card h-100 d-flex flex-column overflow-hidden">
+                <div class="media-frame rounded-0" style="aspect-ratio: 4/3">
+                  <img
+                    src="/assets/images/catalog_thankyou_ar_1796746778149.jpg"
+                    alt="Narra Klasik & Festive Terima Kasih AR"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback">
+                    <strong>Narra - Klasik &amp; Festive</strong>
+                  </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="meta-line mb-1">Narra &amp; Hampers · Klasik AR</div>
+                  <h3 class="h5 fw-bold mb-2">Narra — Klasik &amp; Festive</h3>
+                  <p class="text-secondary small mb-3 flex-grow-1">
+                    Edisi fleksibel untuk ucapan Terima Kasih, Hari Raya, Natal, atau kartu ucapan di
+                    dalam kotak hampers bisnis.
+                  </p>
+                  <div class="meta-line mb-3">Bunga &amp; Lentera 3D · Siap Cetak QR</div>
+                  <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2">
+                    <span class="font-mono-num fw-bold fs-5">Rp 38.000</span>
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-clean btn-sm px-2 py-2 js-preview-card"
+                        data-preset="festive"
+                      >
+                        Demo
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-accent btn-sm px-3 py-2 js-order-card"
+                        data-title="Narra — Klasik & Festive AR"
+                        data-price="38000"
+                      >
+                        Buat Kartu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Empty State when Search has no match -->
+          <div id="catalogEmptyState" class="text-center py-5 d-none">
+            <p class="fw-semibold mb-1">Desain yang dicari belum ditemukan</p>
+            <p class="text-secondary small mb-3">
+              Coba kata kunci lain atau tampilkan semua tema kartu ucapan.
+            </p>
+            <button type="button" id="resetCatalogFilterBtn" class="btn btn-outline-clean btn-sm">
+              Tampilkan Semua Katalog
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DEMO SIMULATOR (Synced with All Catalog Formats) -->
+      <section id="simulasi-ar" class="section-spaced">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+              <p class="meta-line mb-2">Live Preview Katalog</p>
+              <h2 class="font-display section-title mb-3">
+                Coba Pengalaman Tiap Format Kartu Sebelum Membeli
+              </h2>
+              <p class="text-secondary mb-4">
+                Pilih format dari katalog di bawah (seperti <strong>Interactive Gift</strong>,
+                <strong>Songs For You</strong>, atau <strong>Couple Receipt</strong>), isi pesan Anda,
+                lalu aktifkan mode AR untuk melihat efeknya.
+              </p>
+
+              <div class="mb-3">
+                <label for="demoCategory" class="form-label fw-semibold small">Pilih Format Katalog</label>
+                <select id="demoCategory" class="form-select">
+                  <option value="interactive">Interactive Gift (PIN Rahasia &amp; Konfeti AR)</option>
+                  <option value="songs">Songs For You (Vinyl Player &amp; Polaroid)</option>
+                  <option value="receipt">Couple Receipt (Struk Cinta Unik)</option>
+                  <option value="memory">Memory Map (Timeline Kenangan)</option>
+                  <option value="sorry">Sorry Note (Permintaan Maaf &amp; Kelopak Bunga)</option>
+                  <option value="birthday">Narra — Birthday Gift (Kue 3D)</option>
+                  <option value="graduation">Narra — Graduation (Toga 3D)</option>
+                  <option value="festive">Narra — Klasik &amp; Festive (Hampers/Terima Kasih)</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="demoRecipient" class="form-label fw-semibold small">Nama Penerima</label>
+                <input
+                  type="text"
+                  id="demoRecipient"
+                  class="form-control"
+                  value="Dinda"
+                  maxlength="45"
+                />
+              </div>
+
+              <div class="mb-4">
+                <label for="demoMessage" class="form-label fw-semibold small">Pesan / Ucapan Singkat</label>
+                <textarea id="demoMessage" class="form-control" rows="2" maxlength="140">Ada kejutan kecil buat kamu. Masukkan PIN rahasia kita lalu buka kartunya ya!</textarea>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="toggleArBtn" class="btn btn-accent">
+                  Mulai SLAM AR
+                </button>
+                <button type="button" id="cameraTestBtn" class="btn btn-outline-clean" disabled>
+                  Hentikan AR
+                </button>
+                <button type="button" id="orderFromDemoBtn" class="btn btn-outline-clean">
+                  Buat Format Ini via Mayar
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div id="arStage" class="ar-stage">
+                <canvas id="camerafeed" aria-label="Tampilan kamera KartaAR dengan pelacakan ruang 8th Wall"></canvas>
+                <div id="arCameraNotice" class="small text-center" role="status" aria-live="polite" style="position:absolute;z-index:4;top:12px;left:12px;right:12px;background:rgba(15,23,42,.82);color:white;padding:8px;border-radius:8px">Siap memulai 8th Wall World Tracking (SLAM). Gunakan browser HP melalui HTTPS atau localhost.</div>
+                <div class="d-flex justify-content-between align-items-center w-100 mb-3 px-2">
+                  <span class="meta-line" id="arModeLabel">Tampilan Kartu Fisik / Link</span>
+                  <span class="font-mono-num small text-muted" id="arPresetCode">FORMAT: INTERACTIVE-GIFT</span>
+                </div>
+
+                <!-- 3D Pop-up Hologram Layer -->
+                <div class="ar-hologram" aria-live="polite">
+                  <div class="ar-float-object flex-column text-center">
+                    <div id="arVisualIcon" class="mb-1"></div>
+                    <div id="arVisualCaption" class="fw-bold small" style="color: var(--accent)">
+                      PIN Terbuka · Konfeti 3D &amp; Musik Aktif
+                    </div>
+                    <div class="meta-line" id="arVisualSub">Bisa dibuka langsung di browser HP</div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Card Surface -->
+                <div class="ar-card-surface" id="arCardSurface">
+                  <div class="meta-line mb-2" id="previewTag">Interactive Gift AR</div>
+                  <h3 class="font-display h4 fw-bold mb-2" id="previewHeadline">
+                    Untuk Dinda
+                  </h3>
+                  <p class="text-secondary small mb-3" id="previewBody">
+                    Ada kejutan kecil buat kamu. Masukkan PIN rahasia kita lalu buka kartunya ya!
+                  </p>
+                  <div id="previewExtraWidget" class="mb-3"></div>
+                  <div class="pt-3 border-top d-flex justify-content-between align-items-center meta-line">
+                    <span>Scan QR atau klik link WA</span>
+                    <span class="font-mono-num">kartaar.id/demo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS: 3 Clear Steps -->
+      <section id="cara-kerja" class="section-spaced section-subtle">
+        <div class="container">
+          <div class="mb-5" style="max-width: 640px">
+            <p class="meta-line mb-2">Sat-set tanpa keahlian desain</p>
+            <h2 class="font-display section-title mb-2">
+              Buat, Preview Gratis, dan Kirim Kejutan dalam 3 Langkah.
+            </h2>
+            <p class="text-secondary mb-0">
+              Pembayaran lewat Mayar hanya dilakukan satu kali ketika kartu ucapan Anda sudah selesai
+              dirangkai dan siap dibagikan.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="hairline-card p-4 h-100">
+                <div class="font-mono-num fw-bold mb-3" style="color: var(--accent)">LANGKAH 01</div>
+                <h3 class="h5 fw-bold mb-2">Pilih Tema di Katalog</h3>
+                <p class="text-secondary small mb-0">
+                  Tentukan format yang paling cocok—mulai dari Interactive Gift ber-PIN, Songs For
+                  You dengan vinyl player, Couple Receipt, hingga Narra Series.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="hairline-card p-4 h-100">
+                <div class="font-mono-num fw-bold mb-3" style="color: var(--accent)">LANGKAH 02</div>
+                <h3 class="h5 fw-bold mb-2">Isi Foto, Musik &amp; Pesan</h3>
+                <p class="text-secondary small mb-0">
+                  Lengkapi nama penerima, tulisan dari hati, pilihan lagu latar, serta foto kenangan
+                  sambil melihat tampilan live preview-nya secara gratis.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="hairline-card p-4 h-100">
+                <div class="font-mono-num fw-bold mb-3" style="color: var(--accent)">LANGKAH 03</div>
+                <h3 class="h5 fw-bold mb-2">Bayar Sekali via Mayar &amp; Share</h3>
+                <p class="text-secondary small mb-0">
+                  Selesaikan pembayaran lewat QRIS atau Virtual Account Mayar, lalu bagikan link
+                  interaktifnya ke WhatsApp atau unduh stiker QR untuk ditempel di kotak kado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING PACKAGES -->
+      <section id="harga" class="section-spaced">
+        <div class="container">
+          <div class="mb-5" style="max-width: 620px">
+            <p class="meta-line mb-2">Sekali bayar, tanpa langganan bulanan</p>
+            <h2 class="font-display section-title mb-2">
+              Harga Transparan Lewat Checkout Mayar
+            </h2>
+            <p class="text-secondary mb-0">
+              Cukup bayar satu kali per kartu ucapan atau ambil paket hemat untuk kado dan hampers.
+            </p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4">
+              <div class="hairline-card p-4 h-100 d-flex flex-column">
+                <div class="meta-line mb-1">Couple Receipt · Sorry Note</div>
+                <h3 class="h4 fw-bold mb-2">Kartu Ekspres</h3>
+                <div class="font-mono-num fs-2 fw-bold mb-3">
+                  Rp 29.000 <span class="fs-6 fw-normal text-muted">/ kartu</span>
+                </div>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                  <li>Format Couple Receipt atau Sorry Note</li>
+                  <li>Link unik siap kirim WhatsApp + Kartu QR cetak</li>
+                  <li>Edit teks ucapan kapan saja di Panel Pelanggan</li>
+                  <li>Aktif penuh 1 tahun tanpa biaya perpanjangan</li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn-outline-clean w-100 js-order-card"
+                  data-title="Paket Kartu Ekspres (Receipt / Sorry Note)"
+                  data-price="29000"
+                >
+                  Pilih Paket Ini via Mayar
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="hairline-card p-4 h-100 d-flex flex-column" style="border-color: var(--accent)">
+                <div class="meta-line mb-1" style="color: var(--accent)">Paling Populer · All Formats</div>
+                <h3 class="h4 fw-bold mb-2">Interactive &amp; Narra AR</h3>
+                <div class="font-mono-num fs-2 fw-bold mb-3">
+                  Rp 38.000 <span class="fs-6 fw-normal text-muted">/ kartu</span>
+                </div>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                  <li>Bebas pilih Interactive Gift, Songs For You, atau Narra Series</li>
+                  <li>Fitur PIN rahasia, Vinyl Player, Galeri Foto &amp; Konfeti AR</li>
+                  <li>File stiker QR estetik siap tempel di kado &amp; buket</li>
+                  <li>Bisa revisi teks &amp; musik lewat Panel Pelanggan</li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn-accent w-100 js-order-card"
+                  data-title="Paket Interactive & Narra AR"
+                  data-price="38000"
+                >
+                  Pesan Format Ini via Mayar
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="hairline-card p-4 h-100 d-flex flex-column">
+                <div class="meta-line mb-1">Untuk Hampers, Florist &amp; Toko Online</div>
+                <h3 class="h4 fw-bold mb-2">Paket Bisnis &amp; Hampers</h3>
+                <div class="font-mono-num fs-2 fw-bold mb-3">
+                  Rp 199.000 <span class="fs-6 fw-normal text-muted">/ 10 kartu</span>
+                </div>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                  <li>10 Kartu Ucapan AR bebas campur semua tema katalog</li>
+                  <li>Custom logo toko Anda tampil di layar AR penerima</li>
+                  <li>File stiker QR resolusi tinggi siap cetak massal</li>
+                  <li>Prioritas bantuan tim via WhatsApp</li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn-outline-clean w-100 js-order-card"
+                  data-title="Paket Bisnis & Hampers (10 Kartu)"
+                  data-price="199000"
+                >
+                  Pesan Paket Bisnis via Mayar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section-spaced section-subtle">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-4">
+              <p class="meta-line mb-2">Pertanyaan yang sering ditanyakan</p>
+              <h2 class="font-display section-title mb-3">Masih Ragu Sebelum Mencoba?</h2>
+              <p class="text-secondary">
+                Semua kartu ucapan langsung terbuka di browser HP tanpa perlu download aplikasi.
+              </p>
+              <a href="/customer-panel.html" class="btn btn-outline-clean mt-2">
+                Lihat Contoh Panel Pelanggan
+              </a>
+            </div>
+            <div class="col-lg-8">
+              <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq1"
+                      aria-expanded="true"
+                      aria-controls="faq1"
+                    >
+                      Apakah penerima harus install aplikasi untuk membuka kartu?
+                    </button>
+                  </h3>
+                  <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                      Tidak perlu. Penerima cukup klik link yang Anda kirim lewat WhatsApp atau scan QR
+                      pada kotak kado. Halaman kartu, musik, dan efek AR langsung berjalan di Chrome
+                      maupun Safari HP.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq2"
+                      aria-expanded="false"
+                      aria-controls="faq2"
+                    >
+                      Bagaimana cara pembayaran lewat Mayar?
+                    </button>
+                  </h3>
+                  <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                      Pembayaran dilakukan sekali (tanpa langganan) melalui halaman checkout Mayar yang
+                      mendukung QRIS semua e-wallet &amp; m-banking, Virtual Account bank, serta kartu
+                      kredit.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq3"
+                      aria-expanded="false"
+                      aria-controls="faq3"
+                    >
+                      Apakah isi ucapan masih bisa diubah setelah dibayar?
+                    </button>
+                  </h3>
+                  <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                      Ya, Anda bisa masuk ke Panel Pelanggan untuk mengubah nama penerima, teks ucapan,
+                      dan pilihan musik secara mandiri kapan saja tanpa biaya tambahan.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIET FOOTER -->
+    <footer class="py-5 border-top bg-white">
+      <div class="container">
+        <div class="row gy-4 align-items-center justify-content-between">
+          <div class="col-md-5">
+            <div class="brand-wordmark mb-2">KartaAR</div>
+            <p class="text-secondary small mb-0">
+              Platform kartu ucapan Augmented Reality &amp; Digital Gift interaktif dengan checkout Mayar.
+            </p>
+          </div>
+          <div class="col-md-7">
+            <div class="d-flex flex-wrap justify-content-md-end gap-4 small">
+              <a href="#katalog" class="nav-link-clean">Katalog</a>
+              <a href="#simulasi-ar" class="nav-link-clean">Demo</a>
+              <a href="#harga" class="nav-link-clean">Harga</a>
+              <a href="/customer-panel.html" class="nav-link-clean">Panel Pelanggan</a>
+              <a href="/admin-panel.html" class="nav-link-clean">Panel Admin</a>
+            </div>
+            <div class="text-md-end meta-line mt-3">
+              © 2026 KartaAR · Pembayaran diproses oleh Mayar
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MAYAR CHECKOUT MODAL -->
+    <div
+      class="modal fade"
+      id="mayarCheckoutModal"
+      tabindex="-1"
+      aria-labelledby="mayarModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-bottom px-4 py-3">
+            <div>
+              <h2 class="h5 fw-bold mb-0" id="mayarModalLabel">Buat Kartu &amp; Bayar via Mayar</h2>
+              <div class="meta-line" id="modalSelectedProduct">Interactive Gift AR · Rp 38.000</div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+
+          <div class="modal-body p-4">
+            <form id="mayarOrderForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="buyerName" class="form-label fw-semibold small">Nama Anda (Pengirim)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="buyerName"
+                    placeholder="Contoh: Nadia Kusuma"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="buyerWhatsapp" class="form-label fw-semibold small">Nomor WhatsApp</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="buyerWhatsapp"
+                    placeholder="Contoh: 081234567890"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="buyerEmail" class="form-label fw-semibold small">Email (untuk Invoice Mayar)</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="buyerEmail"
+                    placeholder="nama@email.com"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="recipientField" class="form-label fw-semibold small">Nama Penerima Kartu</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="recipientField"
+                    placeholder="Contoh: Sahabatku, Dinda"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="greetingText" class="form-label fw-semibold small">Isi Ucapan / Doa Awal</label>
+                  <textarea
+                    class="form-control"
+                    id="greetingText"
+                    rows="2"
+                    placeholder="Tulis ucapan hangat (masih bisa diedit lagi di Panel Pelanggan)"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold small">Metode Pembayaran Mayar</label>
+                  <div class="row g-2">
+                    <div class="col-sm-4">
+                      <label class="d-flex align-items-center gap-2 border rounded p-2 w-100 small" style="cursor:pointer">
+                        <input type="radio" name="mayarMethod" value="QRIS Mayar" checked />
+                        <span>QRIS Instan</span>
+                      </label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="d-flex align-items-center gap-2 border rounded p-2 w-100 small" style="cursor:pointer">
+                        <input type="radio" name="mayarMethod" value="Virtual Account (BCA/BRI/Mandiri)" />
+                        <span>Virtual Account</span>
+                      </label>
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="d-flex align-items-center gap-2 border rounded p-2 w-100 small" style="cursor:pointer">
+                        <input type="radio" name="mayarMethod" value="E-Wallet (OVO/DANA/ShopeePay)" />
+                        <span>E-Wallet</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                <div>
+                  <div class="meta-line">Total Tagihan Mayar</div>
+                  <div class="font-mono-num fs-4 fw-bold" id="modalTotalPrice">Rp 38.000</div>
+                </div>
+                <button type="submit" class="btn btn-accent px-4">
+                  Buat Invoice Mayar
+                </button>
+              </div>
+            </form>
+
+            <!-- Simulated Mayar Checkout Ready -->
+            <div id="mayarSuccessStep" class="d-none">
+              <div class="p-4 border rounded bg-light mb-3">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                  <div>
+                    <div class="meta-line">Invoice Mayar Siap Dibayar</div>
+                    <div class="font-mono-num fw-bold fs-5" id="generatedInvoiceCode">MYR-KRT-202684</div>
+                  </div>
+                  <span class="font-mono-num small fw-semibold" style="color: var(--accent)">
+                    Menunggu Pembayaran
+                  </span>
+                </div>
+
+                <div class="row g-3 align-items-center">
+                  <div class="col-sm-4 text-center">
+                    <div class="bg-white border rounded p-3 d-inline-block">
+                      <svg width="108" height="108" viewBox="0 0 100 100" fill="#0f172a" aria-label="Kode QRIS Mayar">
+                        <rect x="6" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6" />
+                        <rect x="14" y="14" width="12" height="12" />
+                        <rect x="66" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6" />
+                        <rect x="74" y="14" width="12" height="12" />
+                        <rect x="6" y="66" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6" />
+                        <rect x="14" y="74" width="12" height="12" />
+                        <rect x="44" y="10" width="10" height="10" />
+                        <rect x="44" y="28" width="10" height="14" />
+                        <rect x="10" y="44" width="16" height="10" />
+                        <rect x="36" y="48" width="24" height="12" />
+                        <rect x="68" y="44" width="22" height="10" />
+                        <rect x="46" y="68" width="14" height="14" />
+                        <rect x="70" y="66" width="20" height="24" />
+                      </svg>
+                      <div class="font-mono-num small mt-1" style="font-size: 11px">MAYAR CHECKOUT</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-8">
+                    <p class="small text-secondary mb-2" id="summaryOrderText"></p>
+                    <p class="small text-secondary mb-3">
+                      Ini adalah simulasi prototype. Data pesanan tersimpan di localStorage browser ini; tidak ada transaksi, invoice, atau status pembayaran Mayar sungguhan.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="/customer-panel.html" class="btn btn-accent btn-sm px-3 py-2">
+                        Buka Panel Pelanggan
+                      </a>
+                      <button type="button" id="resetModalBtn" class="btn btn-outline-clean btn-sm px-3 py-2">
+                        Ubah Pesanan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Landing page interactions -->
+    <!-- 8th Wall MIT engine framework + separately licensed SLAM binary module.
+         SLAM is NOT part of the MIT source package; see README for license notes. -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous"></script>
+    <script
+      async
+      crossorigin="anonymous"
+      src="https://cdn.jsdelivr.net/npm/@8thwall/engine@0.1.0/dist/xr.js"
+      data-preload-chunks="slam: https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr-slam.js"
+    ></script>
+
+    <script src="/assets/js/landing.js"></script>
+  </body>
+</html>
